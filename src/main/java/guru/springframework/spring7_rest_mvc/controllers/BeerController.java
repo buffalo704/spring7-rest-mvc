@@ -1,6 +1,6 @@
 package guru.springframework.spring7_rest_mvc.controllers;
 
-import guru.springframework.spring7_rest_mvc.model.Beer;
+import guru.springframework.spring7_rest_mvc.model.BeerDTO;
 import guru.springframework.spring7_rest_mvc.services.BeerService;
 
 import java.util.List;
@@ -34,7 +34,7 @@ public class BeerController {
     private final BeerService beerService;
 
     @PatchMapping(BEER_PATH_ID)
-    public ResponseEntity<?> patchBeerById(@RequestBody Beer beer, @PathVariable("beerId") UUID beerId) {
+    public ResponseEntity<?> patchBeerById(@RequestBody BeerDTO beer, @PathVariable("beerId") UUID beerId) {
         
         beerService.patchBeerById(beerId, beer);
         
@@ -52,7 +52,7 @@ public class BeerController {
 
 
     @PutMapping(BEER_PATH_ID)
-    public ResponseEntity<?> updateBeerById(@RequestBody Beer beer, @PathVariable("beerId") UUID beerId) {
+    public ResponseEntity<?> updateBeerById(@RequestBody BeerDTO beer, @PathVariable("beerId") UUID beerId) {
         
         beerService.updateBeerById(beerId, beer);
         
@@ -61,8 +61,8 @@ public class BeerController {
 
     @PostMapping(BEER_PATH)
     // @RequestMapping(method = RequestMethod.POST)
-    public ResponseEntity<?> handlePost(@RequestBody Beer beer) {
-        Beer savedBeer = beerService.saveNewBeer(beer);
+    public ResponseEntity<?> handlePost(@RequestBody BeerDTO beer) {
+        BeerDTO savedBeer = beerService.saveNewBeer(beer);
 
         HttpHeaders headers = new HttpHeaders();
         headers.add("Location", "/api/v1/beer/" + savedBeer.getId().toString());
@@ -71,14 +71,14 @@ public class BeerController {
     }
 
     @GetMapping(BEER_PATH)
-    public List<Beer> listBeers() {
+    public List<BeerDTO> listBeers() {
         log.debug("List beers controller was called.");
 
         return beerService.listBeers();
     }
 
     @GetMapping(BEER_PATH_ID)
-    public Beer getBeerById(@PathVariable("beerId") UUID beerId) {
+    public BeerDTO getBeerById(@PathVariable("beerId") UUID beerId) {
         log.debug("Getting beer by id controller was called.");
         return beerService.getBeerById(beerId).orElseThrow(NotFoundException::new);
     }       

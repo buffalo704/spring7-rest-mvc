@@ -10,67 +10,65 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
 
-import guru.springframework.spring7_rest_mvc.model.Customer;
+import guru.springframework.spring7_rest_mvc.model.CustomerDTO;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
 @Service
 public class CustomerServiceImpl implements CustomerService {
 
-    private final HashMap<UUID, Customer> customerMap;
+    private final HashMap<UUID, CustomerDTO> customerMap;
 
     public CustomerServiceImpl() {
+           CustomerDTO customer1 = CustomerDTO.builder()
+                .id(UUID.randomUUID())
+                .customerName("Customer 1")
+                .version(1)
+                .createdDate(LocalDateTime.now())
+                .updateDate(LocalDateTime.now())
+                .build();
+
+        CustomerDTO customer2 = CustomerDTO.builder()
+                .id(UUID.randomUUID())
+                .customerName("Customer 2")
+                .version(1)
+                .createdDate(LocalDateTime.now())
+                .updateDate(LocalDateTime.now())
+                .build();
+
+        CustomerDTO customer3 = CustomerDTO.builder()
+                .id(UUID.randomUUID())
+                .customerName("Customer 3")
+                .version(1)
+                .createdDate(LocalDateTime.now())
+                .updateDate(LocalDateTime.now())
+                .build();
+
         this.customerMap = new HashMap<>();
-
-        // Initialize with some customers
-        Customer customer1 = Customer.builder()
-                .id(UUID.randomUUID())
-                .customerName("John Doe")
-                .version(1)
-                .createdDate(LocalDateTime.now())
-                .lastModifiedDate(LocalDateTime.now())
-                .build();
-
-        Customer customer2 = Customer.builder()
-                .id(UUID.randomUUID())
-                .customerName("Jane Smith")
-                .version(1)
-                .createdDate(LocalDateTime.now())
-                .lastModifiedDate(LocalDateTime.now())
-                .build();
-
-        Customer customer3 = Customer.builder()
-                .id(UUID.randomUUID())
-                .customerName("Alice Johnson")
-                .version(1)
-                .createdDate(LocalDateTime.now())
-                .lastModifiedDate(LocalDateTime.now())
-                .build();
-
         customerMap.put(customer1.getId(), customer1);
         customerMap.put(customer2.getId(), customer2);
         customerMap.put(customer3.getId(), customer3);
     }
 
     @Override
-    public List<Customer> listCustomers() {
+    public List<CustomerDTO> listCustomers() {
         return new ArrayList<>(customerMap.values());
     }
 
     @Override
-    public Optional<Customer> getCustomerById(UUID id) {
+    public Optional<CustomerDTO> getCustomerById(UUID id) {
         return Optional.of(customerMap.get(id));
     }
 
     @Override
-    public Customer saveNewCustomer(Customer customer) {
+    public CustomerDTO saveNewCustomer(CustomerDTO customer) {
         
-        Customer savedCustomer = Customer.builder()
+        CustomerDTO savedCustomer = CustomerDTO.builder()
                 .id(UUID.randomUUID())
                 .customerName(customer.getCustomerName())
                 .version(1)
                 .createdDate(LocalDateTime.now())
-                .lastModifiedDate(LocalDateTime.now())
+                .updateDate(LocalDateTime.now())
                 .build();
 
         customerMap.put(savedCustomer.getId(), savedCustomer);
@@ -79,10 +77,10 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public void updateCustomerById(UUID customerId, Customer customer) {
-        Customer existing = customerMap.get(customerId);
+    public void updateCustomerById(UUID customerId, CustomerDTO customer) {
+        CustomerDTO existing = customerMap.get(customerId);
         existing.setCustomerName(customer.getCustomerName());
-        existing.setLastModifiedDate(LocalDateTime.now());
+        existing.setUpdateDate(LocalDateTime.now());
         
         customerMap.put(existing.getId(), existing);    
     }
@@ -93,12 +91,12 @@ public class CustomerServiceImpl implements CustomerService {
     }
 
     @Override
-    public void patchCustomerById(UUID customerId, Customer customer) {
-        Customer existing = customerMap.get(customerId);
+    public void patchCustomerById(UUID customerId, CustomerDTO customer) {
+        CustomerDTO existing = customerMap.get(customerId);
         if (StringUtils.hasText(customer.getCustomerName())) {
             existing.setCustomerName(customer.getCustomerName());   
         }
-        existing.setLastModifiedDate(LocalDateTime.now());
+        existing.setUpdateDate(LocalDateTime.now());
         
         customerMap.put(existing.getId(), existing);
     }

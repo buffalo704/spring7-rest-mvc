@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import guru.springframework.spring7_rest_mvc.model.Customer;
+import guru.springframework.spring7_rest_mvc.model.CustomerDTO;
 import guru.springframework.spring7_rest_mvc.services.CustomerService;
 
 import lombok.RequiredArgsConstructor;
@@ -32,7 +32,7 @@ public class CustomerController {
     private final CustomerService customerService;
 
     @PatchMapping("{customerId}")
-    public ResponseEntity<?>  patchCustomerById(@RequestBody Customer customer, @PathVariable("customerId") UUID customerId) {
+    public ResponseEntity<?>  patchCustomerById(@RequestBody CustomerDTO customer, @PathVariable("customerId") UUID customerId) {
         
         customerService.patchCustomerById(customerId, customer);
         
@@ -48,7 +48,7 @@ public class CustomerController {
     }
 
     @PutMapping("{customerId}")
-    public ResponseEntity<?> updateCustomerById(@PathVariable UUID customerId, @RequestBody Customer customer) {
+    public ResponseEntity<?> updateCustomerById(@PathVariable UUID customerId, @RequestBody CustomerDTO customer) {
         
         customerService.updateCustomerById(customerId, customer);
         
@@ -56,8 +56,8 @@ public class CustomerController {
     }
 
     @PostMapping
-    public ResponseEntity<?> handlePost(@RequestBody Customer customer) {
-        Customer savedCustomer = customerService.saveNewCustomer(customer);
+    public ResponseEntity<?> handlePost(@RequestBody CustomerDTO customer) {
+        CustomerDTO savedCustomer = customerService.saveNewCustomer(customer);
 
         HttpHeaders headers = new HttpHeaders();
         headers.add("Location", "/api/v1/customer/" + savedCustomer.getId().toString());
@@ -66,14 +66,14 @@ public class CustomerController {
     }
     
     @RequestMapping(method=RequestMethod.GET)
-    public List<Customer> listCustomers() {
+    public List<CustomerDTO> listCustomers() {
         log.debug("List customers controller was called.");
 
         return customerService.listCustomers();
     }
 
     @RequestMapping(value="{customerId}", method=RequestMethod.GET)
-    public Customer getCustomerById(@PathVariable("customerId") UUID customerId) {
+    public CustomerDTO getCustomerById(@PathVariable("customerId") UUID customerId) {
         log.debug("Getting customer by id controller was called.");
         return customerService.getCustomerById(customerId).orElseThrow(NotFoundException::new);
     }
