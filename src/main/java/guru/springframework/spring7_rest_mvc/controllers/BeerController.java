@@ -6,6 +6,7 @@ import guru.springframework.spring7_rest_mvc.services.BeerService;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.RestController;
 
 import lombok.RequiredArgsConstructor;
@@ -44,24 +45,28 @@ public class BeerController {
 
     @DeleteMapping(BEER_PATH_ID)
     public ResponseEntity<?> deleteByBeerId(@PathVariable("beerId") UUID beerId) {
-        
-        beerService.deleteByBeerId(beerId);
+
+        if (!beerService.deleteByBeerId(beerId)) {
+            throw new NotFoundException();
+        }
 
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
 
     @PutMapping(BEER_PATH_ID)
-    public ResponseEntity<?> updateBeerById(@RequestBody BeerDTO beer, @PathVariable("beerId") UUID beerId) {
+    public ResponseEntity<?> updateBeerById(@PathVariable("beerId") UUID beerId,@Validated @RequestBody BeerDTO beer) {
         
-        beerService.updateBeerById(beerId, beer);
+       if (beerService.updateBeerById(beerId, beer).isEmpty()) {
+            throw new NotFoundException();
+       }
         
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
     @PostMapping(BEER_PATH)
     // @RequestMapping(method = RequestMethod.POST)
-    public ResponseEntity<?> handlePost(@RequestBody BeerDTO beer) {
+    public ResponseEntity<?> handlePost(@Validated @RequestBody BeerDTO beer) {
         BeerDTO savedBeer = beerService.saveNewBeer(beer);
 
         HttpHeaders headers = new HttpHeaders();

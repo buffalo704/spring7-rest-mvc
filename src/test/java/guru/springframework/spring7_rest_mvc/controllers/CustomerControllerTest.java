@@ -84,12 +84,14 @@ public class CustomerControllerTest {
         verify(customerService).patchCustomerById(uuidCaptor.capture(), customerCaptor.capture());
         
         assertThat(uuidCaptor.getValue()).isEqualTo(customer.getId());
-        assertThat(customerCaptor.getValue().getCustomerName()).isEqualTo(customerMap.get("customerName"));
+        assertThat(customerCaptor.getValue().getCustomerName()).isEqualTo(customerMap.get("name"));
     }
 
     @Test
     void testDeleteCustomerById() throws Exception {
         CustomerDTO customer = customerServiceImpl.listCustomers().get(0);
+
+        given(customerService.deleteByCustomerId(any(UUID.class))).willReturn(true);
 
         mockMvc.perform(delete("/api/v1/customer/" + customer.getId())
                 .accept(MediaType.APPLICATION_JSON))
@@ -104,6 +106,8 @@ public class CustomerControllerTest {
     @Test
     void testUpdateCustomerById() throws Exception {
         CustomerDTO customer = customerServiceImpl.listCustomers().get(0);
+
+        given(customerService.updateCustomerById(any(UUID.class), any(CustomerDTO.class))).willReturn(Optional.of(customer));
 
         mockMvc.perform(put("/api/v1/customer/" + customer.getId())
                 .accept(MediaType.APPLICATION_JSON)
@@ -160,6 +164,6 @@ public class CustomerControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(jsonPath("$.id", is(testCustomer.getId().toString())))
-                .andExpect(jsonPath("$.customerName", is(testCustomer.getCustomerName())));
+                .andExpect(jsonPath("$.name", is(testCustomer.getCustomerName())));
     }
 }

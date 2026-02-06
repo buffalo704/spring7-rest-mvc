@@ -42,16 +42,20 @@ public class CustomerController {
     @DeleteMapping("{customerId}")
     public ResponseEntity<?> deleteByCustomerId(@PathVariable("customerId") UUID customerId) {
         
-        customerService.deleteByCustomerId(customerId);
+        if (!customerService.deleteByCustomerId(customerId)) {
+            throw new NotFoundException();
+        }
 
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
     @PutMapping("{customerId}")
     public ResponseEntity<?> updateCustomerById(@PathVariable UUID customerId, @RequestBody CustomerDTO customer) {
-        
-        customerService.updateCustomerById(customerId, customer);
-        
+
+        if (customerService.updateCustomerById(customerId, customer).isEmpty()) {
+            throw new NotFoundException();
+        }
+
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 

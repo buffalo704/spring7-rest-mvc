@@ -14,9 +14,9 @@ public interface CustomerService {
 
     CustomerDTO saveNewCustomer(CustomerDTO customer);
 
-    void updateCustomerById(UUID customerId, CustomerDTO customer);
+    Optional<CustomerDTO> updateCustomerById(UUID customerId, CustomerDTO customer);
 
-    void deleteByCustomerId(UUID customerId);
+    Boolean deleteByCustomerId(UUID customerId);
     
     void patchCustomerById(UUID customerId, CustomerDTO customer);
 }

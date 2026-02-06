@@ -99,25 +99,26 @@ public class BeerServiceImpl implements BeerService {
     }
 
     @Override
-    public void updateBeerById(UUID beerId, BeerDTO beer) {
+    public Optional<BeerDTO> updateBeerById(UUID beerId, BeerDTO beer) {
         BeerDTO existing = beerMap.get(beerId);
         existing.setBeerName(beer.getBeerName());
         existing.setBeerStyle(beer.getBeerStyle());
         existing.setUpc(beer.getUpc());
         existing.setPrice(beer.getPrice());
         existing.setQuantityOnHand(beer.getQuantityOnHand());
-        existing.setUpdateDate(LocalDateTime.now());
         
-        beerMap.put(beerId, existing);
+        return Optional.of(existing);
     }
 
     @Override
-    public void deleteByBeerId(UUID beerId) {
+    public Boolean deleteByBeerId(UUID beerId) {
         beerMap.remove(beerId);
+
+        return true;
     }
 
     @Override
-    public void patchBeerById(UUID beerId, BeerDTO beer) {
+    public Optional<BeerDTO> patchBeerById(UUID beerId, BeerDTO beer) {
         BeerDTO existing = beerMap.get(beerId); 
 
         if (StringUtils.hasText(beer.getBeerName())) {
@@ -135,5 +136,7 @@ public class BeerServiceImpl implements BeerService {
         if (beer.getQuantityOnHand() != null) {
             existing.setQuantityOnHand(beer.getQuantityOnHand());
         }
+
+        return Optional.of(existing);
     }
 }
